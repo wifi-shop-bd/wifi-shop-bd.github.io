@@ -75,7 +75,6 @@
         </nav></div>
 
         <div class="flex items-center gap-2">
-          <button id="owner-return-btn" type="button" class="hidden px-2.5 py-2 rounded-lg bg-slate-900 text-emerald-400 text-xs font-bold">Owner Admin</button>
           <button id="lang-toggle-btn" type="button" class="px-2.5 py-2 rounded-lg border border-slate-300 bg-white text-slate-700 hover:border-[#14a800] text-xs font-bold font-inter">EN</button>
           <button id="open-auth-btn" type="button" class="px-3.5 py-2 rounded-full border border-[#14a800] text-[#14a800] hover:bg-emerald-50 font-semibold text-xs sm:text-sm">লগইন / রেজিস্ট্রেশন</button>
           <a href="#pricing" class="hidden sm:inline-flex items-center px-4 py-2 rounded-full up-green text-white font-semibold text-xs sm:text-sm shadow-sm">প্ল্যান দেখুন</a>
@@ -2521,12 +2520,7 @@ User question: ${q}` }] }] })
     setInterval(() => trackActiveUsage(0.5), 30000);
 
     (function initSecretOwnerBridge() {
-      try {
-        if (sessionStorage.getItem('ws_owner_session') === '1') {
-          const ob = document.getElementById('owner-return-btn');
-          if (ob) { ob.classList.remove('hidden'); ob.addEventListener('click', () => { window.location.href = './admin.html'; }); }
-        }
-      } catch (e) {}
+
       let tapCount = 0, tapTimer = null;
       const logoEl = document.querySelector('header a[href="#top"]');
       logoEl?.addEventListener('click', (e) => {
